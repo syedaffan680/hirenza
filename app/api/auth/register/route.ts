@@ -5,10 +5,10 @@ import { cookies } from "next/headers";
 const COOKIE_NAME = "auth_token";
 
 export async function POST(request: Request) {
-  const { email, password, name } = await request.json();
+  const { email, password, name, role } = await request.json();
 
   try {
-    const result = await signup(email, password, name);
+    const result = await signup(email, password, name, role);
 
     const cookieStore = await cookies();
     cookieStore.set(COOKIE_NAME, result.token, {
