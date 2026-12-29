@@ -26,8 +26,8 @@ export async function getSessionUser() {
   return {
     id: dbUser.id,
     email: dbUser.email,
-    name: dbUser.name,
+    name: dbUser.name || undefined,
     role: dbUser.role,
-    companyId: dbUser.companyId,
+    companyId: dbUser.companyId || "",
   };
 }

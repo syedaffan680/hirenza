@@ -1,6 +1,7 @@
 "use client"
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export default function RegisterPage() {
   const [email, setEmail] = useState("");
@@ -165,7 +166,7 @@ export default function RegisterPage() {
             <span className="font-bold text-white">Hirenza.ai</span> — Intelligent Recruitment &amp; AI Hiring Ecosystem.
           </div>
           <div>
-            © {new Date().getFullYear()} Hirenza.ai. All rights reserved.
+            © 2026 Hirenza.ai. All rights reserved.
           </div>
         </div>
       </footer>

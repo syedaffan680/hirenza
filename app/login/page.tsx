@@ -281,7 +281,7 @@ export default function LoginPage() {
             <span className="font-bold text-white">Hirenza.ai</span> — Intelligent Recruitment &amp; AI Hiring Ecosystem.
           </div>
           <div>
-            © {new Date().getFullYear()} Hirenza.ai. All rights reserved.
+            © 2026 Hirenza.ai. All rights reserved.
           </div>
         </div>
       </footer>
