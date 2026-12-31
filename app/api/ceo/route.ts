@@ -2,11 +2,22 @@ import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/session";
 import prisma from "@/lib/prisma";
 
+const CEO_EMAIL = "syedaffan680@gmail.com"; // Restrict strictly to your email
+
 export async function GET() {
   const sessionUser = await getSessionUser();
 
-  if (!sessionUser || !sessionUser.companyId) {
+  if (!sessionUser) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  // Strictly check if user is the CEO
+  if (sessionUser.email.toLowerCase() !== CEO_EMAIL.toLowerCase()) {
+    return NextResponse.json({ error: "Access strictly restricted to CEO" }, { status: 403 });
+  }
+
+  if (!sessionUser.companyId) {
+    return NextResponse.json({ error: "Company not found" }, { status: 404 });
   }
 
   // Fetch company details, jobs, applications, candidates, recruiters, usage
@@ -94,7 +105,7 @@ export async function GET() {
       id: sessionUser.id,
       name: sessionUser.name,
       email: sessionUser.email,
-      role: sessionUser.role,
+      role: "CEO",
     },
     metrics: {
       totalJobs,
@@ -105,8 +116,8 @@ export async function GET() {
       avgMatchScore,
       healthScore,
       hiringEfficiency,
-      estimatedHoursSaved: totalScreened * 2, // ~2 hours saved per resume screened by AI
-      estimatedCostSavedPKR: totalScreened * 1500, // PKR ~1500 value per AI screening
+      estimatedHoursSaved: totalScreened * 2,
+      estimatedCostSavedPKR: totalScreened * 1500,
     },
     recruiterStats,
     recentActivity: company.usageLogs,
@@ -126,13 +137,8 @@ export async function GET() {
 export async function POST(req: Request) {
   const sessionUser = await getSessionUser();
 
-  if (!sessionUser || !sessionUser.companyId) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-
-  // Check if user is CEO/admin
-  if (sessionUser.role !== "CEO" && sessionUser.role !== "admin") {
-    return NextResponse.json({ error: "CEO access required" }, { status: 403 });
+  if (!sessionUser || sessionUser.email.toLowerCase() !== CEO_EMAIL.toLowerCase()) {
+    return NextResponse.json({ error: "Access strictly restricted to CEO" }, { status: 403 });
   }
 
   const body = await req.json();

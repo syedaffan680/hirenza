@@ -10,6 +10,7 @@ export default function CreateJobPage() {
   const [employmentType, setEmploymentType] = useState("full-time");
   const [experienceLevel, setExperienceLevel] = useState("mid");
   const [salaryRange, setSalaryRange] = useState("");
+  const [country, setCountry] = useState("Pakistan");
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
   const router = useRouter();

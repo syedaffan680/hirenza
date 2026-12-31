@@ -25,6 +25,8 @@ export async function createJob(data: {
   employmentType?: string;
   experienceLevel?: string;
   salaryRange?: string;
+  location?: string;
+  country?: string;
   status?: string;
 }) {
   return prisma.job.create({
@@ -35,6 +37,8 @@ export async function createJob(data: {
       employmentType: data.employmentType || "full-time",
       experienceLevel: data.experienceLevel || "mid",
       salaryRange: data.salaryRange,
+      location: data.location,
+      country: data.country,
       status: data.status || "open",
       company: { connect: { id: data.companyId } },
       createdBy: { connect: { id: data.createdById } },

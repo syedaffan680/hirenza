@@ -75,6 +75,7 @@ model Job {
   title           String
   department      String?
   location        String?
+  country         String?
   employmentType  String        @default("full-time")
   experienceLevel String        @default("mid")
   salaryRange     String?
