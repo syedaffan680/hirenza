@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 
 interface CeoData {
   company: {
+    id: string;
     name: string;
     plan: string;
     aiCredits: number;
