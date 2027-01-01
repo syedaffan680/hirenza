@@ -7,9 +7,9 @@ interface LogoProps {
 
 export default function Logo({ size = "md", light = false }: LogoProps) {
   const sizeClasses = {
-    sm: "w-8 h-8 text-base",
-    md: "w-10 h-10 text-xl",
-    lg: "w-12 h-12 text-2xl",
+    sm: "w-8 h-8",
+    md: "w-10 h-10",
+    lg: "w-12 h-12",
   };
 
   const textClasses = {
@@ -20,19 +20,32 @@ export default function Logo({ size = "md", light = false }: LogoProps) {
 
   return (
     <div className="flex items-center gap-3 group">
-      {/* Sleek Spark & H Emblem */}
-      <div
-        className={`${sizeClasses[size]} rounded-xl bg-gradient-to-tr from-emerald-600 via-teal-500 to-indigo-600 flex items-center justify-center font-black text-white shadow-lg shadow-teal-500/20 group-hover:scale-105 transition-transform relative overflow-hidden`}
-      >
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.3),transparent_70%)]"></div>
-        <span className="relative z-10 font-sans tracking-tighter">H</span>
+      {/* Concept A: The Neural Connect */}
+      <div className={`${sizeClasses[size]} relative flex items-center justify-center`}>
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="w-full h-full text-teal-600 dark:text-teal-400 group-hover:scale-105 transition-transform"
+        >
+          {/* Left Pillar */}
+          <path d="M4 12v-6c0-1.1.9-2 2-2h4v16H6c-1.1 0-2-.9-2-2v-6" />
+          {/* Right Pillar */}
+          <path d="M20 12v-6c0-1.1-.9-2-2-2h-4v16h2c1.1 0 2-.9 2-2v-6" />
+          {/* Neural Core */}
+          <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none" className="animate-pulse" />
+        </svg>
       </div>
+
       <span
         className={`${textClasses[size]} font-black tracking-tight ${
           light ? "text-white" : "text-slate-900 dark:text-white"
         }`}
       >
-        Hirenza<span className="text-teal-500 dark:text-emerald-400">.ai</span>
+        Hirenza<span className="text-teal-600 dark:text-teal-400">.ai</span>
       </span>
     </div>
   );
